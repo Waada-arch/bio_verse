@@ -125,16 +125,16 @@ python manage.py check
 python manage.py test
 ```
 
-## Deploy to Netlify
+## Deploy to Railway
 
-The repository includes a Netlify configuration for Django and static assets:
+The repository includes a production Django start command and static file configuration:
 
 ```bash
-npx netlify status
-npx netlify deploy --prod
+npx @railway/cli init --name bio-verse
+npx @railway/cli up
 ```
 
-Configure `DJANGO_SECRET_KEY`, `OPENROUTER_KEY`, and `MAGIC_HOUR_API_KEY` in the Netlify site environment settings before enabling AI features.
+Configure `DJANGO_SECRET_KEY`, `OPENROUTER_KEY`, and `MAGIC_HOUR_API_KEY` in the Railway service environment. Attach a PostgreSQL database for persistent application data.
 
 ## Security
 
