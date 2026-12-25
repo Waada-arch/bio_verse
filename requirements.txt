@@ -1,0 +1,7 @@
+Django==5.1.6
+django-crispy-forms==2.3
+Pillow==11.1.0
+openai>=1.61.0
+magic-hour>=0.1.0
+pandas>=2.2.0
+requests>=2.32.0
