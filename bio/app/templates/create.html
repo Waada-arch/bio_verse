@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 New Organism Created | Bioverse Nexus</title>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- Locomotive Scroll CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0c0c1e;
+      color: #f0f0f0;
+      overflow: hidden;
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: #0c0c1e;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader h1 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      animation: flicker 2s infinite;
+    }
+     h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 5px;
+      background: #00ffee;
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .main-content {
+      opacity: 0;
+      transform: scale(0.98);
+      transition: all 0.8s ease;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      color: #00ffee;
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+    }
+
+    .hero-image {
+      width: 50vw;
+      height: 60vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,255,255,0.2);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .details {
+      padding: 2rem;
+      background: #151528;
+      margin: 2rem auto;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.1);
+    }
+
+    .details pre {
+      white-space: pre-wrap;
+      font-family: 'Courier New', monospace;
+      color: #00ffee;
+      background-color: #1e1e2f;
+      padding: 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #00ffee;
+      text-decoration: none;
+    }
+
+    iframe.spline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1.celebration {
+      font-size: 3rem;
+      animation: party 1s ease-in-out infinite;
+      background: linear-gradient(90deg, #00ffe0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .generated-img {
+      max-width: 50vw;
+      height: 60vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 0 25px #00ffe0;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader">
+    <h1>🔬 Bioverse Nexus</h1>
+    <div class="progress-bar"></div>
+  </div>
+
+  <!-- 3D Background -->
+  <iframe class="spline" src="https://my.spline.design/orb-XpZ9UBCVC4Xmof5gjx0kCWq5/" allowfullscreen></iframe>
+
+  <div class="main-content" id="main">
+    <!--<section class="hero">
+      <div class="hero-text">
+        <h1>🎉 Congratulations! 🎉</h1>
+        <h2>You've created a new organism: {{ hybrid_name|title }}</h2>
+      </div>
+      {% if image_b64 %}
+      <div class="hero-image">
+        <img src="data:image/png;base64,{{ image_b64 }}" alt="Hybrid Image">
+      </div>
+      {% endif %}
+    </section>-->
+    <div class="content-wrapper" data-scroll-section>
+        <h1 class="celebration">🎉 Congratulations, You Created a New Organism! 🎉</h1>
+        <h2>New organism Name: {{ hybrid_name|title }}</h2>
+
+        {% if image_b64 %}
+          <img class="generated-img" src="data:image/png;base64,{{ image_b64 }}" alt="Hybrid Image">
+        {% endif %}
+
+      </div>
+
+    <div class="details">
+      <pre style="fornt-family:"Times New Roman",Times,serif;font-size:2rem; ">{{ ai_details }}</pre>
+    </div>
+
+    <a class="back-link" href="/">⬅ Go Back</a>
+  </div>
+
+  <script>
+    gsap.to(".progress-bar", {
+      width: "100%",
+      duration: 2,
+      ease: "power2.out",
+      onComplete: () => {
+        gsap.to(".preloader", {
+          opacity: 0,
+          scale: 0.9,
+          duration: 1,
+          onComplete: () => {
+            document.querySelector(".preloader").style.display = "none";
+            document.getElementById("main").style.opacity = 1;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

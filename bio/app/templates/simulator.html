@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="simulator-interface">
+    <div class="dna-visualizer" id="dnaCanvas">
+        <!-- JavaScript will populate this with interactive elements -->
+    </div>
+    <div class="simulator-controls">
+        <h3>Gene Editing Toolkit</h3>
+        <div class="toolkit">
+            <div class="tool-item" draggable="true" data-gene="CRISPR-Cas9">
+                🧬 CRISPR-Cas9
+            </div>
+            <div class="tool-item" draggable="true" data-gene="TALEN">
+                🔧 TALEN
+            </div>
+        </div>
+        <div class="simulation-stats">
+            <h4>Ecosystem Health</h4>
+            <div class="stats-meter">
+                <div class="meter-fill" style="width: 75%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

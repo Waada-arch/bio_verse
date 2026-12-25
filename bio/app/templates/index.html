@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gene Simulator</title>
+  {% load static %}
+
+  <!-- jQuery and Select2 -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    
+    .form-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .form-box {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    select, button {
+      width: 300px;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #00c49a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #009f7a;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="background-container"></div>
+
+  <div class="form-wrapper">
+    <div class="form-box">
+      <h1>Gene Simulation</h1>
+      <form action="{% url 'combine' %}" method="post">
+        {% csrf_token %}
+        <label for="organism1">Organism 1:</label>
+        <select name="organism1" id="organism1" class="searchable-select"></select>
+
+        <label for="organism2">Organism 2:</label>
+        <select name="organism2" id="organism2" class="searchable-select"></select>
+
+        <button type="submit">Combine</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS: Inject bg.html dynamically -->
+  <script>
+    fetch("{% static 'bg.html' %}")
+      .then(res => res.text())
+      .then(html => {
+        const container = document.getElementById("background-container");
+        container.innerHTML = html;
+
+        // Extract and append any <style> or <script> tags from bg.html
+        const temp = document.createElement("div");
+        temp.innerHTML = html;
+
+        temp.querySelectorAll("style").forEach(style => {
+          document.head.appendChild(style);
+        });
+
+        temp.querySelectorAll("script").forEach(script => {
+          const newScript = document.createElement("script");
+          if (script.src) {
+            newScript.src = script.src;
+          } else {
+            newScript.textContent = script.textContent;
+          }
+          document.body.appendChild(newScript);
+        });
+      });
+  </script>
+
+  <!-- JS: Select2 -->
+  <script>
+    $(document).ready(function () {
+      const options = [
+        {% for org in organisms %}
+          { id: "{{ org }}", text: "{{ org|title }}" },
+        {% endfor %}
+      ];
+      $('.searchable-select').select2({
+        data: options,
+        tags: true,
+        placeholder: "Select or type an organism",
+        createTag: function (params) {
+          const term = $.trim(params.term);
+          return term ? { id: term.toLowerCase(), text: term + " (new)", newOption: true } : null;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

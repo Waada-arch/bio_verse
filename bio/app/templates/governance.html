@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="governance-dashboard">
+    <div class="proposals-list">
+        {% for proposal in proposals %}
+        <div class="proposal-card">
+            <h4>{{ proposal.title }}</h4>
+            <p>{{ proposal.description }}</p>
+            <div class="vote-controls">
+                <button class="vote-btn upvote" data-id="{{ proposal.id }}">👍 {{ proposal.votes }}</button>
+                <button class="vote-btn downvote">👎</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="metrics-sidebar">
+        <h3>Community Metrics</h3>
+        <canvas id="governanceChart"></canvas>
+    </div>
+</div>
+<script>// governance.js
+    document.addEventListener('DOMContentLoaded', () => {
+        const ctx = document.getElementById('governanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Approved', 'Pending', 'Rejected'],
+                datasets: [{
+                    data: [12, 5, 3],
+                    backgroundColor: ['#27AE60', '#F2C94C', '#EB5757']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    
+        document.querySelectorAll('.vote-btn').forEach(button => {
+            button.addEventListener('click', async (e) => {
+                const proposalId = e.target.dataset.id;
+                const response = await fetch(`/vote/${proposalId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken'),
+                        'Content-Type': 'application/json'
+                    },
+                });
+                const data = await response.json();
+                e.target.querySelector('.vote-count').textContent = data.votes;
+            });
+        });
+    
+        function getCookie(name) {
+            // Cookie retrieval logic
+        }
+    });</script>
+{% endblock %}

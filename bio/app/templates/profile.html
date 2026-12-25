@@ -1,0 +1,31 @@
+<!-- filepath: /C:/Users/Lenovo/OneDrive/Desktop/bio_verse/bio/app/templates/profile.html -->
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="profile-container">
+    <div class="avatar-section">
+        {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" alt="Avatar" class="profile-avatar">
+        {% else %}
+            <img src="{% static 'default-avatar.png' %}" alt="Default Avatar" class="profile-avatar">
+        {% endif %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="avatar" accept="image/*">
+            <button type="submit">Update Avatar</button>
+        </form>
+    </div>
+    <div class="profile-info">
+        <h2>{{ user.username }}</h2>
+        <p>Role: {{ user.get_role_display }}</p>
+        <div class="user-ecosystems">
+            <h3>Your Ecosystems</h3>
+            {% for ecosystem in user.ecosystem_set.all %}
+                <div class="ecosystem-card">
+                    {{ ecosystem.name }} (Complexity: {{ ecosystem.complexity }})
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
