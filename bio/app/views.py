@@ -103,16 +103,19 @@ def register(request):
 #     else:
 #         form = CustomUserCreationForm()
 #     return render(request, 'register.html', {'form': form})
+openrouter_key = os.getenv("OPENROUTER_KEY")
 ds_client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_KEY"),
+    api_key=openrouter_key,
     default_headers={
         "HTTP-Referer": "http://localhost:8000",
         "X-Title": "Bioverse Nexus"
     }
-)
+) if openrouter_key else None
 
 def generate_chat_details(prompt_text):
+    if ds_client is None:
+        return "AI details unavailable: configure OPENROUTER_KEY."
     try:
         res = ds_client.chat.completions.create(
             model="deepseek/deepseek-r1",
@@ -124,6 +127,8 @@ def generate_chat_details(prompt_text):
         return "Details unavailable."
     
 def generate_image(prompt, mh_token):
+    if not mh_token:
+        return "AI image unavailable: configure MAGIC_HOUR_API_KEY."
     client = Client(token=mh_token)
     try:
         create_res = client.v1.ai_image_generator.create(

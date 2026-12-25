@@ -1,0 +1,18 @@
+[build]
+  command = "python -m pip install -r requirements.txt && python bio/manage.py collectstatic --noinput"
+  publish = "bio/staticfiles"
+  functions = "netlify/functions"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+  NETLIFY = "true"
+
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200

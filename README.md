@@ -125,6 +125,17 @@ python manage.py check
 python manage.py test
 ```
 
+## Deploy to Netlify
+
+The repository includes a Netlify configuration for Django and static assets:
+
+```bash
+npx netlify status
+npx netlify deploy --prod
+```
+
+Configure `DJANGO_SECRET_KEY`, `OPENROUTER_KEY`, and `MAGIC_HOUR_API_KEY` in the Netlify site environment settings before enabling AI features.
+
 ## Security
 
 - Keep API credentials in environment variables.
