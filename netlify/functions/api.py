@@ -14,9 +14,9 @@ import django
 django.setup()
 
 from django.core.management import call_command
-from django.core.wsgi import get_wsgi_application
+from django.core.asgi import get_asgi_application
 from mangum import Mangum
 
 call_command("migrate", interactive=False, verbosity=0)
 
-handler = Mangum(get_wsgi_application(), lifespan="off")
+handler = Mangum(get_asgi_application(), lifespan="off")
