@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+!.env.example
 *.sqlite3
 db.sqlite3
 .DS_Store
