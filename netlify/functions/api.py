@@ -19,4 +19,8 @@ from mangum import Mangum
 
 call_command("migrate", interactive=False, verbosity=0)
 
-handler = Mangum(get_asgi_application(), lifespan="off")
+_mangum_handler = Mangum(get_asgi_application(), lifespan="off")
+
+
+def handler(event, context):
+    return _mangum_handler(event, context)
